@@ -1,0 +1,68 @@
+{
+    "decisions": [
+        {
+            "title": "INS-001: CSS Grid Keyboard vs SVG Keyboard",
+            "summary": "Use CSS Flexbox/Grid for keyboard instead of SVG due to maintainability, responsiveness, and accessibility advantages.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-002: `data-theme` on `<html>` Not `<body>`",
+            "summary": "Apply theme attribute to `<html>` root element for better theme propagation and to prevent flash-of-wrong-theme.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-003: Debounce on Search Input (200ms)",
+            "summary": "Debounce search filtering at 200ms to optimize performance and user experience.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-004: Card Hover vs Click for Keyboard Highlight",
+            "summary": "Use hover for temporary highlight and click for pinned highlight, allowing users to preview and study shortcuts.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-005: Software Accent as Scoped CSS Property",
+            "summary": "Set software accent on `<body>` for better cascade and to avoid header accent issues.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-006: ES Modules Without a Bundler",
+            "summary": "Use native ES modules to avoid build tools, ensuring compatibility with target browsers.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-007: Precomputed search blobs on load",
+            "summary": "Precompute search blobs during JSON parsing to optimize filtering performance.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-008: Training mode `preventDefault` trade-off",
+            "summary": "Use `preventDefault` during training to reduce browser shortcut conflicts, with a trade-off of potentially swallowing global shortcuts.",
+            "observed_at": "2026-05-11"
+        },
+        {
+            "title": "INS-009: Dual `keyCodesPc` / `keyCodesMac` in JSON",
+            "summary": "Store both key codes explicitly to ensure accurate training chords across platforms.",
+            "observed_at": "2026-05-11"
+        }
+    ],
+    "rules": [
+        {
+            "rule": "Card visibility is determined by category and multi-token search over the active platform's search blob.",
+            "scope": "UI"
+        },
+        {
+            "rule": "Never hardcode `keysPc` in UI logic; use `getActiveKeys` and `getActiveKeyCodes` functions.",
+            "scope": "UI"
+        },
+        {
+            "rule": "Training pool is determined by the same rules as visible cards.",
+            "scope": "Training"
+        },
+        {
+            "rule": "Human-readable key labels must exist in `KEY_NAME_MAP` and have corresponding `data-key` on the rendered keyboard.",
+            "scope": "Keyboard Highlights"
+        }
+    ],
+    "warnings": []
+}
